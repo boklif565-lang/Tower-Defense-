@@ -3,12 +3,13 @@
   "id": "tower_conquest",
   "version": "${version}",
   "name": "Tower Conquest: Minecraft Edition",
-  "description": "A humorous tower-conquest game prototype for Minecraft 1.20.1.",
+  "description": "A multiplayer tower defense game with a generated arena, menus and unit management.",
   "authors": ["Tower Conquest Team"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.towerconquest.TowerConquestMod"]
+    "main": ["com.towerconquest.TowerConquestMod"],
+    "client": ["com.towerconquest.TowerConquestClient"]
   },
   "depends": {
     "fabricloader": ">=0.14.0",
