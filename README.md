@@ -4,7 +4,7 @@ Fabric mod for Minecraft Java 1.20.1.
 
 ## Current redesign
 
-- On first player join, the mod creates a symmetric arena around world spawn with two visible team towers.
+- On first player join, the mod creates a symmetric arena around world spawn with two visible team towers. It clears a 37 × 59 block area there, so test in a new world or back up an existing world first.
 - The mode-selection screen opens automatically after connecting.
 - PvP duel and co-op wave modes are started from clickable menu buttons.
 - A compact HUD shows mana, selected mode and wave.
