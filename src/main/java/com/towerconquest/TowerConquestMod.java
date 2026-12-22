@@ -2,6 +2,7 @@ package com.towerconquest;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -55,6 +56,15 @@ public final class TowerConquestMod implements ModInitializer {
     @Override
     public void onInitialize() {
         registerNetwork();
+
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            BUILT_DIMENSIONS.clear();
+            arenaSpawn = null;
+            running = false;
+            mode = MatchMode.NONE;
+            wave = 0;
+            ticks = 0;
+        });
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayerEntity player = handler.player;
@@ -271,12 +281,17 @@ public final class TowerConquestMod implements ModInitializer {
     }
 
     private static void updateTargets(MinecraftServer server) {
+        if (arenaSpawn == null) return;
+        // Only inspect entities around the arena instead of querying the entire world.
+        Box arenaBounds = new Box(arenaSpawn).expand(40.0, 20.0, 48.0);
         for (ServerWorld world : server.getWorlds()) {
-            List<MobEntity> units = world.getEntitiesByClass(MobEntity.class,
-                    new Box(-30000000, world.getBottomY(), -30000000, 30000000, world.getTopY(), 30000000),
+            List<MobEntity> units = world.getEntitiesByClass(MobEntity.class, arenaBounds,
                     mob -> mob.getCommandTags().contains("tc_unit") || mob.getCommandTags().contains("tc_enemy"));
             for (MobEntity mob : units) {
-                if (mob.getTarget() != null && mob.getTarget().isAlive()) continue;
+                LivingEntity currentTarget = mob.getTarget();
+                if (currentTarget != null && currentTarget.isAlive() && isTargetFor(mob, currentTarget)) continue;
+                mob.setTarget(null);
+
                 List<LivingEntity> candidates = world.getEntitiesByClass(LivingEntity.class,
                         mob.getBoundingBox().expand(24),
                         target -> target != mob && target.isAlive() && isTargetFor(mob, target));
