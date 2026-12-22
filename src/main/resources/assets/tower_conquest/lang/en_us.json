@@ -3,5 +3,10 @@
   "itemGroup.tower_conquest": "Tower Conquest",
   "category.tower_conquest": "Tower Conquest",
   "key.tower_conquest.open_modes": "Open game modes",
-  "key.tower_conquest.open_army": "Open army menu"
+  "key.tower_conquest.open_army": "Open army menu",
+  "key.tower_conquest.possess": "Control allied unit",
+  "key.tower_conquest.quick_z": "Summon unit from slot Z",
+  "key.tower_conquest.quick_x": "Summon unit from slot X",
+  "key.tower_conquest.quick_c": "Summon unit from slot C",
+  "key.tower_conquest.quick_v": "Summon unit from slot V"
 }

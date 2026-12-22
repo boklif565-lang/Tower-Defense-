@@ -2,37 +2,40 @@
 
 Fabric mod for Minecraft Java 1.20.1.
 
-## Current redesign
+## Gameplay update 0.3.0
 
-- On first player join, the mod creates a symmetric arena around world spawn with two visible team towers. It clears a 37 × 59 block area there, so test in a new world or back up an existing world first.
-- The mode-selection screen opens automatically after connecting.
-- PvP duel and co-op wave modes are started from clickable menu buttons.
-- A compact HUD shows mana, selected mode and wave.
-- Press **U** to open the army menu, summon a unit or activate its ability.
-- Press **G** to reopen the game-mode menu.
-- Units now use different Minecraft creature types instead of every unit being a renamed zombie. Their stats, equipment, summon costs and abilities differ.
-- Co-op waves mix zombies, skeletons, spiders and pillagers.
-- The arena, menus and unit management are controlled by the server, so players on LAN/Radmin VPN use the same match state.
+- Mana starts at 250, regenerates at 4 per second, and can be improved up to level 5. Each level adds 2 mana per second; enemy defeats grant +25 mana.
+- Four quick-summon slots are always visible: Z (Ronin), X (Rune Knight), C (Storm Mage), V (Hrun IV).
+- Press G near a friendly unit to take control of it; WASD moves the fighter and G exits control.
+- Press U to open the army menu, summon a unit, activate its ability, or upgrade the mana generator.
+- Press M to reopen the game-mode menu.
+- Four difficulty levels are available: Easy, Normal, Hard and Nightmare.
+- Co-op waves use custom mod entities with mod textures and scale enemy count, health, damage and wave interval by difficulty. They are not sun-sensitive vanilla zombies.
+- Each of the eight unit types is a registered mod entity with its own 64x64 texture, separate entity type, different dimensions, attributes, and an active ability.
+- Red and blue towers have 1000 health. Units select enemy troops first and attack the enemy tower when no nearer enemy is present.
 
 ## Controls
 
-- **G** — game modes
-- **U** — army and abilities
-- Click the buttons in the screens to start a mode, summon a unit or activate its skill.
+- Z / X / C / V — quick summon
+- G — possess the nearest allied unit, or exit it
+- WASD — steer while possessing a unit
+- U — army menu
+- M — mode and difficulty menu
 
 ## Requirements
 
 - Minecraft Java Edition 1.20.1
 - Fabric Loader
 - Fabric API for Minecraft 1.20.1
-- Java 17 (used by Minecraft 1.20.1)
+- Java 17
 
-The UI and arena are included in the mod JAR; no separate resource-pack download is required for these assets.
+The menu, HUD and entity textures are bundled inside the mod JAR; no separate resource pack is required.
 
-## Build and download
+## Important testing notes
 
-GitHub Actions builds the mod on pushes to the main branch. Open **Actions**, select the latest **Build Tower Conquest** run with a green check, and download the tower-conquest-fabric-1.20.1 artifact.
+The arena generator clears a 37 x 59 block region around world spawn. Back up an existing world or test in a new world before joining.
+The eight custom unit types use a shared biped rig with individual texture skins and separate entity types. Fully unique geometry, class-specific animations, and in-game multiplayer balance testing remain future tasks.
 
-## Remaining development
+## Build
 
-This is a substantial redesign, but it is not yet a finished commercial-quality Tower Defense game. The units currently use distinct vanilla creature models with custom stats/equipment; fully custom animated entity models and dedicated skins are still a separate task. Tower health, damage, victory conditions, balancing and in-game testing still need further work.
+Open GitHub Actions, select the latest successful Build Tower Conquest run, and download the tower-conquest-fabric-1.20.1 artifact.

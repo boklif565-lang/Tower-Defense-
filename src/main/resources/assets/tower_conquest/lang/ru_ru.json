@@ -3,5 +3,10 @@
   "itemGroup.tower_conquest": "Tower Conquest",
   "category.tower_conquest": "Tower Conquest",
   "key.tower_conquest.open_modes": "Открыть меню режимов",
-  "key.tower_conquest.open_army": "Открыть меню армии"
+  "key.tower_conquest.open_army": "Открыть меню армии",
+  "key.tower_conquest.possess": "Управлять союзным бойцом",
+  "key.tower_conquest.quick_z": "Призвать юнита из слота Z",
+  "key.tower_conquest.quick_x": "Призвать юнита из слота X",
+  "key.tower_conquest.quick_c": "Призвать юнита из слота C",
+  "key.tower_conquest.quick_v": "Призвать юнита из слота V"
 }
