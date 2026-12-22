@@ -79,7 +79,7 @@ public final class TowerConquestMod implements ModInitializer {
         running = true; mode = selected; wave = 0; ticks = 0;
         for (ServerPlayerEntity p : s.getServer().getPlayerManager().getPlayerList()) {
             setMana(s.getServer(), p, 150);
-            p.removeCommandTag("tc_red"); p.removeCommandTag("tc_blue"); p.removeCommandTag("tc_coop");
+            p.getCommandTags().remove("tc_red"); p.getCommandTags().remove("tc_blue"); p.getCommandTags().remove("tc_coop");
             s.getServer().getScoreboard().clearPlayerTeam(p.getEntityName());
             if (selected == Mode.COOP) { p.addCommandTag("tc_coop"); assign(s.getServer(), p, "tc_coop"); }
         }
@@ -92,7 +92,7 @@ public final class TowerConquestMod implements ModInitializer {
     private static int stop(ServerCommandSource s) {
         running = false; mode = Mode.NONE; wave = 0;
         for (ServerPlayerEntity p : s.getServer().getPlayerManager().getPlayerList()) {
-            p.removeCommandTag("tc_red"); p.removeCommandTag("tc_blue"); p.removeCommandTag("tc_coop");
+            p.getCommandTags().remove("tc_red"); p.getCommandTags().remove("tc_blue"); p.getCommandTags().remove("tc_coop");
             s.getServer().getScoreboard().clearPlayerTeam(p.getEntityName());
         }
         broadcast(s.getServer(), "Матч Tower Conquest завершён.", Formatting.YELLOW);
@@ -114,7 +114,7 @@ public final class TowerConquestMod implements ModInitializer {
         String side = raw.toLowerCase(Locale.ROOT);
         if (!running || mode != Mode.DUEL) { s.sendError(Text.literal("Выбор стороны доступен только в дуэли.")); return 0; }
         if (!side.equals("red") && !side.equals("blue")) { s.sendError(Text.literal("Сторона: red или blue.")); return 0; }
-        p.removeCommandTag("tc_red"); p.removeCommandTag("tc_blue"); p.addCommandTag("tc_" + side);
+        p.getCommandTags().remove("tc_red"); p.getCommandTags().remove("tc_blue"); p.addCommandTag("tc_" + side);
         assign(s.getServer(), p, "tc_" + side);
         tell(s, side.equals("red") ? "Ты за КРАСНЫХ." : "Ты за СИНИХ.", side.equals("red") ? Formatting.RED : Formatting.BLUE);
         return 1;
@@ -138,8 +138,7 @@ public final class TowerConquestMod implements ModInitializer {
         mob.setCustomName(Text.literal(u.name).formatted(u.color)); mob.setCustomNameVisible(true); mob.setPersistent();
         mob.addCommandTag("tc_ally"); mob.addCommandTag("tc_unit_" + u.id);
         for (String tag : List.of("tc_red","tc_blue","tc_coop")) if (p.getCommandTags().contains(tag)) mob.addCommandTag(tag);
-        Team t = p.getScoreboardTeam();
-        if (t != null) s.getServer().getScoreboard().addPlayerToTeam(mob.getEntityName(), t);
+        // Faction is copied through command tags. Scoreboard teams are player-only here.
         attribute(mob, EntityAttributes.GENERIC_MAX_HEALTH, u.hp);
         attribute(mob, EntityAttributes.GENERIC_MOVEMENT_SPEED, u.speed);
         attribute(mob, EntityAttributes.GENERIC_ATTACK_DAMAGE, u.damage);
