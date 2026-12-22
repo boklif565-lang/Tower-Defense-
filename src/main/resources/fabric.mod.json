@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "tower_conquest",
+  "version": "${version}",
+  "name": "Tower Conquest: Minecraft Edition",
+  "description": "A humorous tower-conquest game prototype for Minecraft 1.20.1.",
+  "authors": ["Tower Conquest Team"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.towerconquest.TowerConquestMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
