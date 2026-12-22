@@ -12,6 +12,7 @@ Fabric mod for Minecraft Java 1.20.1.
 - Four difficulty levels are available: Easy, Normal, Hard and Nightmare.
 - Co-op waves use custom mod entities with mod textures and scale enemy count, health, damage and wave interval by difficulty. They are not sun-sensitive vanilla zombies.
 - Each of the eight unit types is a registered mod entity with its own 64x64 texture, separate entity type, different dimensions, attributes, and an active ability.
+- Hrun IV has 1000 normal health plus 1500 absorption, for about 2500 effective durability.
 - Red and blue towers have 1000 health. Units select enemy troops first and attack the enemy tower when no nearer enemy is present.
 
 ## Controls

@@ -245,6 +245,10 @@ public final class TowerConquestMod implements ModInitializer {
             if (hasTeam(player, team)) unit.addCommandTag("tc_" + team);
         }
         setStats(unit, spec.health, spec.damage, spec.speed);
+        if (spec.id.equals("hrun")) {
+            // 1000 normal health + 1500 absorption = roughly 2500 effective durability.
+            unit.setAbsorptionAmount(1500.0F);
+        }
         player.getServerWorld().spawnEntity(unit);
         setMana(server, player, mana - spec.cost);
         player.sendMessage(Text.literal(spec.name + " призван. −" + spec.cost + " маны."), false);
@@ -715,7 +719,7 @@ public final class TowerConquestMod implements ModInitializer {
         static UnitSpec byId(String id) {
             return switch (id.toLowerCase(Locale.ROOT)) {
                 case "hrun" -> new UnitSpec("hrun", "Хрюн IV — Император", "Императорское хрюканье",
-                        350, 80, 950, 110, 0.18, ModEntities.HRUN);
+                        350, 80, 1000, 110, 0.18, ModEntities.HRUN);
                 case "ronin" -> new UnitSpec("ronin", "Теневой ронин", "Шаг тени",
                         70, 40, 100, 16, 0.34, ModEntities.RONIN);
                 case "golem" -> new UnitSpec("golem", "Кристальный голем", "Кристальная броня",
