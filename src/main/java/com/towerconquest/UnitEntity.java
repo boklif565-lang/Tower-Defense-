@@ -27,6 +27,12 @@ public class UnitEntity extends PathAwareEntity {
         super(type, world);
     }
 
+    @Override
+    public float getMaxHealth() {
+        if (this.getType() == ModEntities.HRUN) return 2500.0F;
+        return super.getMaxHealth();
+    }
+
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
                 .add(EntityAttributes.GENERIC_MAX_HEALTH, 90.0)

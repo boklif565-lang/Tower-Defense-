@@ -226,8 +226,16 @@ public final class TowerConquestMod implements ModInitializer {
         UnitEntity unit = spec.type.create(player.getServerWorld());
         if (unit == null) return;
         Vec3d look = player.getRotationVec(1.0F);
-        unit.refreshPositionAndAngles(player.getX() + look.x * 2.6, player.getY(),
-                player.getZ() + look.z * 2.6, player.getYaw(), 0.0F);
+        double spawnX = player.getX() + look.x * 2.6;
+        double spawnZ = player.getZ() + look.z * 2.6;
+        double spawnY = player.getY();
+        if (arenaSpawn != null) {
+            spawnX = arenaSpawn.getX() + 0.5 + (player.getId() % 3 - 1) * 1.5;
+            spawnY = arenaSpawn.getY();
+            if (hasTeam(player, "red") || hasTeam(player, "coop")) spawnZ = arenaSpawn.getZ() - 15.0;
+            else if (hasTeam(player, "blue")) spawnZ = arenaSpawn.getZ() + 15.0;
+        }
+        unit.refreshPositionAndAngles(spawnX, spawnY, spawnZ, player.getYaw(), 0.0F);
         unit.setCustomName(Text.literal(spec.name));
         unit.setCustomNameVisible(true);
         unit.setPersistent();
@@ -409,7 +417,7 @@ public final class TowerConquestMod implements ModInitializer {
             UnitEntity enemy = spec.type.create(world);
             if (enemy == null) continue;
             double x = arenaSpawn.getX() + ((i % 6) - 2.5) * 2.5;
-            double z = arenaSpawn.getZ() + 24.0 + (i / 6) * 2.2;
+            double z = arenaSpawn.getZ() + 12.0 + (i / 6) * 2.2;
             enemy.refreshPositionAndAngles(x, arenaSpawn.getY(), z, 180.0F, 0.0F);
             enemy.setPersistent();
             enemy.addCommandTag("tc_unit");
