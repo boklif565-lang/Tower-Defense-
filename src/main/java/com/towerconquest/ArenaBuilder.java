@@ -117,9 +117,12 @@ public final class ArenaBuilder {
         world.setBlockState(new BlockPos(cx, y + 4, cz), Blocks.GLOWSTONE.getDefaultState(), Block.NOTIFY_LISTENERS);
         world.setBlockState(new BlockPos(cx, y + 5, cz), trim.getDefaultState(), Block.NOTIFY_LISTENERS);
 
+        // Open a three-block-wide gate through the actual tower walls.
         for (int h = 1; h <= 4; h++) {
-            world.setBlockState(new BlockPos(cx, y + h, cz - 5), Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
-            world.setBlockState(new BlockPos(cx, y + h, cz + 5), Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
+            for (int dx = -1; dx <= 1; dx++) {
+                world.setBlockState(new BlockPos(cx + dx, y + h, cz - 4), Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
+                world.setBlockState(new BlockPos(cx + dx, y + h, cz + 4), Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
+            }
         }
         world.setBlockState(new BlockPos(cx, y + 10, cz - 4), Blocks.LANTERN.getDefaultState(), Block.NOTIFY_LISTENERS);
         world.setBlockState(new BlockPos(cx, y + 10, cz + 4), Blocks.LANTERN.getDefaultState(), Block.NOTIFY_LISTENERS);
