@@ -1,4 +1,7 @@
 {
   "modmenu.nameTranslation.tower_conquest": "Tower Conquest: Minecraft Edition",
-  "itemGroup.tower_conquest": "Tower Conquest"
+  "itemGroup.tower_conquest": "Tower Conquest",
+  "category.tower_conquest": "Tower Conquest",
+  "key.tower_conquest.open_modes": "Open game modes",
+  "key.tower_conquest.open_army": "Open army menu"
 }
