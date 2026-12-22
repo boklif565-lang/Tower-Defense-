@@ -4,8 +4,11 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 public final class ModeSelectScreen extends Screen {
+    private static final Identifier PANEL = new Identifier(TowerConquestMod.MOD_ID, "textures/gui/menu_panel.png");
+
     public ModeSelectScreen() {
         super(Text.literal("Tower Conquest"));
     }
@@ -31,11 +34,11 @@ public final class ModeSelectScreen extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context);
         context.fill(0, 0, width, height, 0xB908101B);
-        context.fill(width / 2 - 165, height / 4 - 20, width / 2 + 165, height * 3 / 4 + 55, 0xE8172638);
-        context.fill(width / 2 - 165, height / 4 - 20, width / 2 + 165, height / 4 - 16, 0xFFFFC45B);
-        context.drawCenteredTextWithShadow(textRenderer, Text.literal("TOWER CONQUEST"), width / 2, height / 4 + 4, 0xFFFFD37A);
-        context.drawCenteredTextWithShadow(textRenderer, Text.literal("ВЫБЕРИ СВОЙ РЕЖИМ"), width / 2, height / 4 + 23, 0xFFFFFFFF);
-        context.drawCenteredTextWithShadow(textRenderer, Text.literal("Две башни. Две армии. Одна победа."), width / 2, height / 4 + 42, 0xFFB7C7DA);
+        int panelTop = height / 4 - 20;
+        context.drawTexture(PANEL, width / 2 - 165, panelTop, 0, 0, 330, 260, 256, 256);
+        context.drawCenteredTextWithShadow(textRenderer, Text.literal("TOWER CONQUEST"), width / 2, panelTop + 28, 0xFFFFD37A);
+        context.drawCenteredTextWithShadow(textRenderer, Text.literal("ВЫБЕРИ СВОЙ РЕЖИМ"), width / 2, panelTop + 49, 0xFFFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer, Text.literal("Две башни. Две армии. Одна победа."), width / 2, panelTop + 69, 0xFFB7C7DA);
         context.drawCenteredTextWithShadow(textRenderer, Text.literal("PvP — сразись с другом"), width / 2, height / 2 - 31, 0xFFFF9999);
         context.drawCenteredTextWithShadow(textRenderer, Text.literal("Кооп — отбивай волны вместе"), width / 2, height / 2 + 15, 0xFF9EE7FF);
         super.render(context, mouseX, mouseY, delta);
